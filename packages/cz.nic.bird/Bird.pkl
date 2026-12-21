@@ -25,7 +25,7 @@ typealias ChannelFamily =
 typealias TableType =
   "ipv4"|"ipv6"|"ipv4 sadr"|"ipv6 sadr"|"vpn4"|"vpn6"|"roa4"|"roa6"|"aspa"|"flow4"|"flow6"|"eth"|"mpls"
 typealias Switch = Boolean
-typealias Name = String(matches(Regex(#"^[a-zA-Z_][a-zA-Z0-9_]*$"#)))
+typealias Name = String(matches(Regex(#"[a-zA-Z_][a-zA-Z0-9_]*"#)))
 
 /// Structured escape hatch for protocol options that do not yet have a
 /// dedicated typed field. This is still structured data, not a raw block:
