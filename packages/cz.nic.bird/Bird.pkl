@@ -189,7 +189,7 @@ class Rpki {
   expireKeep: Int(this > 0)? = null
   ignoreMaxLength: Boolean? = null
   transport: "tcp"|"ssh" = "tcp"
-  tcpAuthentication: "none"|"md5"? = null
+  tcpAuthentication: ("none"|"md5")? = null
   tcpPassword: String? = null
   sshBirdPrivateKey: String? = null
   sshRemotePublicKey: String? = null
