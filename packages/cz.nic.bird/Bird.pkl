@@ -182,8 +182,8 @@ class Rpki {
   roa4Table: Name? = null
   roa6Table: Name? = "rpki_roa6"
   aspaTable: Name? = "rpki_aspa"
-  minVersion: Int(this >= 0 && this <= 2) = 2
-  maxVersion: Int(this >= 0 && this <= 2)? = null
+  minVersion: Int(isBetween(0, 2)) = 2
+  maxVersion: Int(isBetween(0, 2))?
   retryKeep: Int(this > 0) = 60
   refreshKeep: Int(this > 0) = 600
   expireKeep: Int(this > 0)? = null
