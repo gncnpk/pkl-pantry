@@ -103,12 +103,12 @@ class Channel {
 
 open class BgpCommon {
   description: String? = null
-  localAsn: Int(this > 0 && this <= 4294967295)? = null
-  localAddress: String? = null
-  role: Role? = null
-  interface: String? = null
-  sourceAddress: String? = null
-  multihop: Int(this >= 0 && this <= 255) = 0
+  localAsn: UInt32?
+  localAddress: String?
+  role: Role?
+  interface: String?
+  sourceAddress: String?
+  multihop: UInt8
   ttlSecurity: Boolean? = null
   password: String? = null
   passive: Boolean? = null
