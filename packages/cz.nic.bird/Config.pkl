@@ -433,7 +433,7 @@ abstract class BgpCommon {
   @Statement { keyword = "graceful restart"; flag = true }
   gracefulRestart: Boolean?
   /// BIRD graceful restart time option.
-  hidden gracefulRestartTime: Duration(this >= 0.s)?
+  hidden gracefulRestartTime: Duration(isPositive)?
   /// Derived graceful restart time value in seconds, rendered into the BIRD configuration.
   @Statement { keyword = "graceful restart time" }
   fixed gracefulRestartTimeSeconds: Int? =
