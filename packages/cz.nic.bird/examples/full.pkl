@@ -16,16 +16,10 @@
 amends "../Config.pkl"
 
 localAsn = 65000
-kernel = false
-device = false
-directIpv6 = false
-
-global {
-  routerId = "192.0.2.1"
-  hostname = "router1"
-  logSyslog = "all"
-  timeformatRoute = "iso long"
-}
+routerId = "192.0.2.1"
+hostname = "router1"
+logSyslog = "all"
+timeformatRoute = "iso long"
 
 tables {
   new { type = "ipv6"; name = "peer_table" }
@@ -36,11 +30,12 @@ constants {
 }
 
 devices {
-  new { scanTime = 10.s }
+  new { name = "device1"; scanTime = 10.s }
 }
 
 directs {
   new {
+    name = "direct1"
     channels {
       new { family = "ipv6" }
     }
@@ -49,6 +44,7 @@ directs {
 
 kernels {
   new {
+    name = "kernel1"
     channels {
       new { family = "ipv6"; importNone = true; exportAll = true }
     }
@@ -57,6 +53,10 @@ kernels {
 
 statics {
   new {
+    name = "static_origin"
+    channels {
+      new { family = "ipv6" }
+    }
     routes {
       new { prefix = "2001:db8:1::/48"; blackhole = true }
     }
@@ -64,11 +64,21 @@ statics {
 }
 
 rpkis {
-  new {}
+  new {
+    name = "rpki1"
+    remote = "127.0.0.1"
+    port = 3323
+    roa6Table = "rpki_roa6"
+    aspaTable = "rpki_aspa"
+    minVersion = 2
+    retryKeep = 60.s
+    refreshKeep = 600.s
+  }
 }
 
 bfds {
   new {
+    name = "bfd1"
     interfaces {
       new { pattern = "eth*"; interval = 1500.ms; multiplier = 5 }
     }
@@ -77,6 +87,7 @@ bfds {
 
 bmps {
   new {
+    name = "bmp1"
     stationAddress = "2001:db8:ffff::2"
     stationPort = 5000
     stationName = "router1"
@@ -220,7 +231,15 @@ sessions {
     interface = "eth0"
     sourceAddress = "2001:db8:10::2"
     gracefulRestart = true
-    importFilter = "import_transit"
+    channels {
+      new {
+        family = "ipv6"
+        importTable = true
+        exportTable = true
+        importFilter = "import_transit"
+        exportFilter = "export_own"
+      }
+    }
   }
   new {
     name = "ixp_rs1"
@@ -232,6 +251,15 @@ sessions {
     interface = "ixp0"
     sourceAddress = "2001:db8:20::2"
     gracefulRestart = true
+    channels {
+      new {
+        family = "ipv6"
+        importTable = true
+        exportTable = true
+        importFilter = "rpki_checked"
+        exportFilter = "export_own"
+      }
+    }
   }
   new {
     name = "peer1"
@@ -241,5 +269,14 @@ sessions {
     interface = "ixp0"
     sourceAddress = "2001:db8:20::2"
     gracefulRestart = true
+    channels {
+      new {
+        family = "ipv6"
+        importTable = true
+        exportTable = true
+        importFilter = "rpki_checked"
+        exportFilter = "export_own"
+      }
+    }
   }
 }
