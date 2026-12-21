@@ -96,8 +96,8 @@ class Channel {
   nextHopKeep: Boolean? = null
   extendedNextHop: Boolean? = null
   gateway: "recursive"|"direct"? = null
-  checkLink: Boolean? = null
-  extraOptions: Listing<Option> = new {}
+  checkLink: Boolean?
+  extraOptions: Listing<Option>
 
 }
 
