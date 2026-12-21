@@ -18,6 +18,7 @@
 /// has a typed class or a structured generic protocol option tree.
 module cz.nic.bird.Bird
 
+/// BGP role types.
 typealias Role = "customer"|"peer"|"rs_client"|"provider"
 typealias ChannelFamily =
   "ipv4"|"ipv6"|"ipv4 sadr"|"ipv6 sadr"|"vpn4"|"vpn6"|"flow4"|"flow6"|"eth"|"mpls"
