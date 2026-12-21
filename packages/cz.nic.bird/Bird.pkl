@@ -210,7 +210,8 @@ class Bmp {
 
 class BfdInterface {
   pattern: String
-  intervalMs: Int(this > 0)? = null
+  hidden interval: Duration(this > 0.ms)?
+  fixed intervalMs: Int? = interval?.ifNonNull((it) -> it.toUnit("ms").value.round().toInt())
   rxIntervalMs: Int(this > 0)? = null
   txIntervalMs: Int(this > 0)? = null
   idleTxIntervalMs: Int(this > 0)? = null
