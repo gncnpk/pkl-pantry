@@ -16,6 +16,7 @@
 /// Typed BIRD 3.4 configuration renderer.
 /// Filters are intentionally raw text in Config.rawBlocks. Everything else
 /// has a typed class or a structured generic protocol option tree.
+module cz.nic.bird.Bird
 
 typealias Role = "customer"|"peer"|"rs_client"|"provider"
 typealias ChannelFamily =
