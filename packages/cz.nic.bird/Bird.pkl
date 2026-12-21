@@ -173,7 +173,10 @@ class BgpSession extends BgpCommon {
 
 class Rpki {
   name: Name = "rpki1"
-  remote: String = "127.0.0.1"
+  /// The remote IP of ...
+  ///
+  /// Default if unspecified: `"127.0.0.1"`
+  remote: String?
   port: Int(this > 0 && this <= 65535) = 3323
   localAddress: String? = null
   roa4Table: Name? = null
